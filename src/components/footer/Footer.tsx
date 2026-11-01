@@ -1,5 +1,7 @@
 import { Link } from "react-router-dom";
 
+import { useGalleryTransition } from "@/components/transitions/GalleryTransitionProvider";
+
 function Pill({
   children,
 }: {
@@ -13,6 +15,8 @@ function Pill({
 }
 
 export default function Footer() {
+  const { transitionTo } = useGalleryTransition();
+
   return (
     <footer
       id="contact"
@@ -36,7 +40,11 @@ export default function Footer() {
               </p>
               <Link
                 to="/join"
-                className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsa-gold-500"
+                onClick={(e) => {
+                  e.preventDefault();
+                  transitionTo("/join");
+                }}
+                className="inline-flex min-h-11 w-fit items-center text-base font-semibold text-white underline decoration-white/60 underline-offset-4 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsa-gold-500"
               >
                 interested?
               </Link>

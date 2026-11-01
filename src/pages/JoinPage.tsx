@@ -1,7 +1,10 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
-import { JOIN } from "@/content/join"
+import { Button } from "@/components/ui/button";
+import { useGalleryTransition } from "@/components/transitions/GalleryTransitionProvider";
+import { JOIN } from "@/content/join";
 
 // Shared focus ring so every interactive element is visibly focusable.
 const focusRing =
@@ -14,14 +17,19 @@ const MEETING_LABELS = [
 ] as const;
 
 export default function JoinPage() {
+  const { transitionTo } = useGalleryTransition();
+
   useEffect(() => {
     document.title = "Join · Thai Student Association at UMD";
   }, []);
 
   const { intro, gbm, steps, meeting, cta } = JOIN;
 
+  // Only show fields the club has confirmed; otherwise fall back.
   const confirmed = MEETING_LABELS.filter(({ key }) => meeting[key]);
 
+  // "/..." goes through the router (handles the /tsa-website/ base path);
+  // everything else (mailto, Instagram, form URL) is a plain link.
   const isInternal = cta.href.startsWith("/");
   const ctaClass = `inline-flex min-h-11 items-center justify-center rounded-full bg-tsa-red-600 px-6 py-3 text-base font-bold text-tsa-cream-100 transition-colors hover:bg-tsa-red-700 ${focusRing}`;
 
@@ -29,19 +37,38 @@ export default function JoinPage() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="min-h-dvh bg-background font-manrope text-zinc-900"
+      className="relative min-h-dvh bg-background font-manrope text-zinc-900"
     >
-      <div className="mx-auto w-full max-w-3xl px-6 py-10 sm:py-14 md:px-10">
-        <header className="mb-12 flex items-center justify-between">
-          <Link
-            to="/"
-            className={`inline-flex min-h-11 items-center rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-zinc-900 shadow-sm ring-1 ring-black/10 ${focusRing}`}
-          >
-            Thai Student Association
-          </Link>
-        </header>
+      {/* Top bar copied from GalleryPage: fixed, with a separate Home button */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 w-full">
+        <div className="pointer-events-auto w-full bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur-md">
+          {/* Same width/padding as the content below so the button lines up */}
+          <div className="mx-auto flex w-full max-w-3xl items-center justify-between px-6 py-3 sm:py-4 md:px-10">
+            <Button
+              size="sm"
+              variant="secondary"
+              render={
+                <button
+                  type="button"
+                  aria-label="Go back to home page"
+                  onClick={() => transitionTo("/")}
+                />
+              }
+              className="rounded-full bg-tsa-navy-700 text-tsa-cream-100 [:hover,[data-pressed]]:bg-tsa-navy-900"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Home
+            </Button>
+          </div>
+        </div>
+      </header>
 
+      <div className="mx-auto w-full max-w-3xl px-6 pb-10 pt-[calc(6rem+env(safe-area-inset-top))] sm:pb-14 sm:pt-[calc(7rem+env(safe-area-inset-top))] md:px-10">
+        {/* Intro: pill + h1, answers "can I just show up?" first */}
         <section aria-labelledby="join-heading">
+          <div className="mb-4 inline-flex rounded-full border border-zinc-300 bg-background px-4 py-1.5 text-sm font-medium text-zinc-700">
+            Join
+          </div>
           <h1
             id="join-heading"
             className="text-balance text-5xl font-extrabold leading-[0.95] tracking-[-0.05em] sm:text-6xl"
@@ -66,6 +93,7 @@ export default function JoinPage() {
           </p>
         </section>
 
+        {/* Steps: a real sequence, so an ordered list is accurate */}
         <section aria-labelledby="steps-heading" className="mt-14">
           <h2
             id="steps-heading"
@@ -123,6 +151,7 @@ export default function JoinPage() {
           )}
         </section>
 
+        {/* The one call to action */}
         <div className="mt-14">
           {isInternal ? (
             <Link to={cta.href} className={ctaClass}>

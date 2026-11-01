@@ -44,7 +44,7 @@ export default function HomePage() {
         changeMenuColorOnOpen
         colors={[TSA_COLORS.red500, "#FFFFFF", TSA_COLORS.navy700]}
         accentColor={TSA_COLORS.gold500}
-        logoUrl={`${base}branding/logo.jpg`}
+        logoUrl={`${base}branding/logo.png`}
         className="font-body"
       />
 

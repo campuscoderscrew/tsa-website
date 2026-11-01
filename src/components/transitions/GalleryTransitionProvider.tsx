@@ -221,7 +221,7 @@ export function GalleryTransitionProvider({ children }: { children: React.ReactN
         return;
       }
       // Animate only for key page transitions (avoid affecting normal hash / misc links).
-      const shouldAnimate = to === "/gallery" || to === "/";
+      const shouldAnimate = to === "/gallery" || to === "/" || to === "/join";
       if (!shouldAnimate) {
         navigate(to);
         return;
