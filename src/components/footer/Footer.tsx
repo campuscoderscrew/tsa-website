@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Pill({
   children,
 }: {
@@ -32,6 +34,12 @@ export default function Footer() {
               <p className="text-2xl font-extrabold tracking-tight sm:text-3xl">
                 we’re always welcoming new members.
               </p>
+              <Link
+                to="/join"
+                className="inline-flex min-h-11 w-fit items-center text-sm font-semibold text-white/90 underline decoration-white/40 underline-offset-4 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsa-gold-500"
+              >
+                interested?
+              </Link>
             </div>
 
             <div className="space-y-3">
