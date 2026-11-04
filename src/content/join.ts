@@ -44,6 +44,7 @@ export const JOIN: JoinContent = {
 
   gbm: {
     heading: "What's a GBM?",
+    // TODO: awaiting club confirmation
     body: "GBM stands for general body meeting. It's our open meeting where we plan events, share updates, and hang out. Anyone can come, and you can leave whenever you want.",
   },
 
