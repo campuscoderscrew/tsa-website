@@ -53,7 +53,28 @@ Pull `main` before you start and again before you open your PR.
 
 ---
 
-## Week 41 — current
+## Week 49 — current
+
+Three developers plus the leads, ~8 developer-hours. This is the last full
+sprint before finals. It gets `main` lint-clean with a PR check, fixes the
+broken logo and favicon paths, ships the Join page, and lands the accessibility
+foundation. Full plan, the state of `main`, and the merge order:
+**[`W49/README.md`](./W49/README.md)**.
+
+| Developer | Specs | Depends on |
+| --- | --- | --- |
+| Everton W. | [W41.3.1](./W41/W41.3.1.md) → [W41.2.3](./W41/W41.2.3.md) → *(stretch)* [W38.2.2](./W38/W38.2.2.md) | — |
+| Luis C. | [W42.4.1](./W42/W42.4.1.md) → [W42.4.2](./W42/W42.4.2.md) → *(stretch)* [W42.4.3](./W42/W42.4.3.md) | Club answers (fallbacks allowed) |
+| Alan W. | [W42.5.1](./W42/W42.5.1.md) → [W41.5.3](./W41/W41.5.3.md) | W41.5.3 waits on W41.2.3 |
+| Brennen L. | [W49.1.1](./W49/W49.1.1.md) (land first) | — |
+
+Carried specs end with a **W49 addendum** — read it first.
+
+W42's plan is in [`W42/README.md`](./W42/README.md).
+
+---
+
+## Week 41
 
 Four developers, four features, ~3 hours each. Full plan, W38 assessment,
 dependency graph and file ownership: **[`W41/README.md`](./W41/README.md)**.
