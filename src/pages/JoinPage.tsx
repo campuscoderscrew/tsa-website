@@ -1,38 +1,43 @@
+
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-
+ 
 import { Button } from "@/components/ui/button";
 import { useGalleryTransition } from "@/components/transitions/GalleryTransitionProvider";
 import { JOIN } from "@/content/join";
-
+import JoinFaq from "@/components/join-faq/JoinFaq";
+ 
 // Shared focus ring so every interactive element is visibly focusable.
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsa-gold-500 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tsa-navy-700 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+ 
 const MEETING_LABELS = [
   { key: "time", label: "When" },
   { key: "place", label: "Where" },
   { key: "dues", label: "Dues" },
 ] as const;
-
+ 
 export default function JoinPage() {
   const { transitionTo } = useGalleryTransition();
-
+ 
   useEffect(() => {
     document.title = "Join · Thai Student Association at UMD";
   }, []);
-
-  const { intro, gbm, steps, meeting, cta } = JOIN;
-
+ 
+  const { intro, gbm, steps, meeting, cta, links, privacy } = JOIN;
+ 
   // Only show fields the club has confirmed; otherwise fall back.
   const confirmed = MEETING_LABELS.filter(({ key }) => meeting[key]);
-
+ 
+  // An empty href would render a dead button, so hide the CTA until it's set.
+  const hasCta = Boolean(cta.href);
+ 
   // "/..." goes through the router (handles the /tsa-website/ base path);
   // everything else (mailto, Instagram, form URL) is a plain link.
   const isInternal = cta.href.startsWith("/");
   const ctaClass = `inline-flex min-h-11 items-center justify-center rounded-full bg-tsa-red-600 px-6 py-3 text-base font-bold text-tsa-cream-100 transition-colors hover:bg-tsa-red-700 ${focusRing}`;
-
+ 
   return (
     <main
       id="main-content"
@@ -62,7 +67,7 @@ export default function JoinPage() {
           </div>
         </div>
       </header>
-
+ 
       <div className="mx-auto w-full max-w-3xl px-6 pb-10 pt-[calc(6rem+env(safe-area-inset-top))] sm:pb-14 sm:pt-[calc(7rem+env(safe-area-inset-top))] md:px-10">
         {/* Intro: pill + h1, answers "can I just show up?" first */}
         <section aria-labelledby="join-heading">
@@ -79,7 +84,7 @@ export default function JoinPage() {
             {intro.body}
           </p>
         </section>
-
+ 
         {/* GBM explainer */}
         <section aria-labelledby="gbm-heading" className="mt-14">
           <h2
@@ -92,7 +97,7 @@ export default function JoinPage() {
             {gbm.body}
           </p>
         </section>
-
+ 
         {/* Steps: a real sequence, so an ordered list is accurate */}
         <section aria-labelledby="steps-heading" className="mt-14">
           <h2
@@ -125,7 +130,7 @@ export default function JoinPage() {
             ))}
           </ol>
         </section>
-
+ 
         {/* Meeting details: confirmed fields only, else fallback */}
         <section
           aria-labelledby="meeting-heading"
@@ -150,25 +155,60 @@ export default function JoinPage() {
             <p className="mt-3 text-lg font-semibold">{meeting.fallback}</p>
           )}
         </section>
+ 
+        {/* The one call to action (hidden until its link is set) */}
+        {hasCta && (
+          <div className="mt-14">
+            {isInternal ? (
+              <Link to={cta.href} className={ctaClass}>
+                {cta.label}
+              </Link>
+            ) : (
+              <a
+                href={cta.href}
+                target="_blank"
+                rel="noreferrer"
+                className={ctaClass}
+              >
+                {cta.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )}
+            {privacy && (
+              <p className="mt-3 max-w-xl text-sm text-zinc-600">{privacy}</p>
+            )}
+          </div>
+        )}
+ 
+        {/* Secondary links (Instagram, Discord, ...) */}
+        {links.length > 0 && (
+          <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+            {links.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={`inline-flex min-h-11 items-center text-base font-semibold underline decoration-zinc-400 underline-offset-4 hover:decoration-zinc-900 ${focusRing}`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
 
-        {/* The one call to action */}
-        <div className="mt-14">
-          {isInternal ? (
-            <Link to={cta.href} className={ctaClass}>
-              {cta.label}
-            </Link>
-          ) : (
-            <a
-              href={cta.href}
-              target="_blank"
-              rel="noreferrer"
-              className={ctaClass}
-            >
-              {cta.label}
-            </a>
-          )}
-        </div>
+      <section aria-labelledby="faq-heading" className="mt-14">
+        <h2
+          id="faq-heading"
+          className="text-2xl font-extrabold tracking-tight sm:text-3xl"
+        >
+          Questions
+        </h2>
+        <JoinFaq />
+      </section>
       </div>
     </main>
   );
 }
+ 
