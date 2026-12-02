@@ -4,6 +4,7 @@ import { GalleryTransitionProvider } from "@/components/transitions/GalleryTrans
 import EventsPage from "@/pages/EventsPage";
 import GalleryPage from "@/pages/GalleryPage";
 import HomePage from "@/pages/HomePage";
+import JoinPage from "@/pages/JoinPage";
 
 export default function App() {
   return (
@@ -12,6 +13,7 @@ export default function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/gallery" element={<GalleryPage />} />
         <Route path="/events" element={<EventsPage />} />
+        <Route path="/join" element={<JoinPage />} />
       </Routes>
     </GalleryTransitionProvider>
   );

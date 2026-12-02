@@ -52,7 +52,7 @@ function StaggeredMenu({
   displaySocials = true,
   displayItemNumbering = true,
   className,
-  logoUrl = `${import.meta.env.BASE_URL}logo.jpg`,
+  logoUrl = `${import.meta.env.BASE_URL}branding/logo.png`,
   displayLogo = true,
   menuButtonColor = "#fff",
   openMenuButtonColor = "#fff",
@@ -554,8 +554,8 @@ function StaggeredMenu({
                       if (it.link.startsWith("/")) {
                         e.preventDefault();
                         closeMenu();
-                        if (it.link === "/gallery") {
-                          transitionTo("/gallery");
+                        if (it.link === "/gallery" || it.link === "/join") {
+                          transitionTo(it.link);
                         } else if (it.link === "/") {
                           if (location.pathname === "/") {
                             window.scrollTo({ top: 0, behavior: "smooth" });

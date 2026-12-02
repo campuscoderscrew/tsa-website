@@ -20,6 +20,7 @@ const menuItems: StaggeredMenuItem[] = [
   { label: "Board", ariaLabel: "Go to board section", link: "#board" },
   { label: "Gallery", ariaLabel: "View the gallery page", link: "/gallery" },
   { label: "Contact", ariaLabel: "Go to contact section", link: "#contact" },
+  { label: "Join", ariaLabel: "View the join page", link: "/join" },
 ];
 
 const socialItems: StaggeredMenuSocialItem[] = [
@@ -43,7 +44,7 @@ export default function HomePage() {
         changeMenuColorOnOpen
         colors={[TSA_COLORS.red500, "#FFFFFF", TSA_COLORS.navy700]}
         accentColor={TSA_COLORS.gold500}
-        logoUrl={`${base}branding/logo.jpg`}
+        logoUrl={`${base}branding/logo.png`}
         className="font-body"
       />
 
